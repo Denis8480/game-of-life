@@ -1,65 +1,53 @@
-# Game of Life
-Cod scris in C. Include simulare, compresie de stare, arbori de evolutie si analiza de graf.  
-Inspirat de Conway's Game of Life
-## Descriere
-Acest proiect implementeaza mai multe moduri de lucru pe baza unei grile initiale in Game of Life.  
-In functie de tipul de task ales (T ? {1, 2, 3, 4}), programul poate:
-- T = 1: simula K generatii Game of Life clasic
-- T = 2: stoca in mod eficient doar modificarile dintre generatii folosind o stiva
-- T = 3: construi un arbore binar cu K niveluri de evolutie (reguli diferite in stanga/dreapta)
-- T = 4: determina, pentru fiecare configuratie din arbore, cel mai lung lant Hamiltonian de celule vii adiacente
-## Utilizare
-### Compilare
-Se foloseste un compilator standard C. Exemplu cu gcc:
-    gcc -o game_of_life main.c
-### Rulare
-    ./game_of_life input.txt output.txt
-## Format fisier de intrare (input.txt)
-    T
-    N M
-    K
-    +++++
-    +X+++
-    +XX++
-    +++X+
-    +++++
-- T – numarul taskului
-- N si M – dimensiuni grila
-- K – numar generatii (sau adancime arbore)
-- matrice cu + (celula moarta) si X (vie)
-## Structura proiectului
-Tot codul este scris intr-un singur fisier: main.c, dar este modularizat folosind functii si structuri dedicate.
-### Structuri de date
-- Coord – coordonatele unei celule
-- List, Node – lista ordonata pentru modificari pe generatii
-- Stack, StackNode – stiva pentru taskul 2
-- ArboreNode – nod in arborele binar de evolutie
-- Graf – structura pentru reprezentarea celulelor vii ca graf (task 4)
-## Functii principale
-| Functie                | Descriere                                                              |
-|------------------------|------------------------------------------------------------------------|
-| generatie_urmatoare()  | calculeaza urmatoarea generatie (regula Game of Life)                 |
-| generatieb()           | generatie alternativa: celule cu exact 2 vecini devin vii             |
-| compara_matrici()      | detecteaza ce celule s-au modificat intre doua matrici                |
-| push()                 | adauga modificari in stiva (task 2)                                   |
-| construieste()         | construieste arborele de generatii (task 3/4)                         |
-| matrice_in_graf()      | transforma o matrice intr-un graf pe celule vii                       |
-| cel_mai_lung_lant()    | cauta cel mai lung lant Hamiltonian (task 4)                          |
-## Exemple de output
-### Task 2 – Stiva cu modificari
-    1 1 2 3 2 3 3
-    2 2 1 2 2 2 3 3 1
-### Task 4 – Lant Hamiltonian
-    4
-    (1,1) (2,2) (3,2) (3,3) (2,3)
-## Observatii pentru dezvoltatori
-Matricile sunt alocate dinamic, deci codul poate lucra cu orice dimensiune (limitat doar de RAM).  
-Codul e organizat modular, deci se poate separa cu usurinta in fisiere:
-    stack.c, arbore.c, grafuri.c, etc.
-Nu s-au folosit librarii externe – codul e pur C standard.
-## Extensii posibile
-- Interfata vizuala (cu SDL sau ncurses)
-- Detectarea automata a ciclurilor in evolutie
-- Introducerea de alte reguli de vecinatate
-## Autor
+# Conway's Game of Life
+
+A Game of Life simulator in standard C, with no external libraries. University project that goes beyond the basic simulation: it stores only what changes between generations, explores a tree of possible evolutions and analyses living cells as a graph.
+
+## Tasks
+
+The first number in the input file selects the task:
+
+| Task | What it does | Data structure |
+| --- | --- | --- |
+| 1 | Simulates `K` generations with the classic rules | Dynamic matrix |
+| 2 | Saves only the cells that change between generations | Stack of sorted linked lists |
+| 3 | Builds a binary tree of evolutions, `K` levels deep. Left: a cell with exactly 2 neighbours becomes alive. Right: the classic rules | Binary tree |
+| 4 | For every grid in the tree, searches for a long chain of adjacent living cells in each group | Graph (adjacency matrix), DFS |
+
+## Build and run
+
+```
+make
+./game_of_life InputData/data1.in result.out
+make test
+```
+
+`make test` compares the results with `RefData`; `make check1` to `make check4` test one task.
+
+**Status:** tests 1-15 (tasks 1-3) pass. Task 4 uses a greedy search, so it does not always find the longest chain, and tests 16-20 do not match the reference yet.
+
+## Input format
+
+```
+T
+N M
+K
++++++
++X+++
++XX++
+```
+
+`T` is the task, `N` and `M` the grid size, `K` the number of generations or the depth of the tree. `X` is a living cell, `+` a dead one.
+
+## Animation
+
+Open `Site_animation/index.html` in a browser and load output files from task 1 to watch the generations and compare two results side by side.
+
+## Files
+
+- `task1.c`: all four tasks
+- `InputData/`, `RefData/`: test inputs and expected results
+- `Site_animation/`: the browser animation
+
+## Author
+
 David Denis Emanoil

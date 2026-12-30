@@ -1,0 +1,13 @@
+# build output
+game_of_life
+a.out
+*.o
+*.dSYM/
+out/
+
+# never commit keys
+*.pem
+id_*
+
+.DS_Store
+*Zone.Identifier
