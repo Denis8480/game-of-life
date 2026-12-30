@@ -35,6 +35,7 @@ char **aloc_matrice(int n, int m)
     for (int i = 0; i < n; i++)
     {
         mat[i] = (char *)malloc((m + 1) * sizeof(char));
+        mat[i][m] = '\0';
     }
     return mat;
 }
@@ -327,7 +328,7 @@ Graf *matrice_in_graf(char **mat, int N, int M) {
         g->adj[i] = calloc(N * M, sizeof(int));
 
     int id = 0;
-    int map[25][25];
+    int map[N][M];
     memset(map, -1, sizeof(map));
 
     for (int i = 0; i < N; i++)
